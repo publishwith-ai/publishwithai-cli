@@ -4,6 +4,10 @@
 # OS junk
 .DS_Store
 
+# Local tooling caches (must never reach the public repo)
+.claude/
+.mdkb/
+
 # Go test/coverage output
 *.out
 coverage.txt

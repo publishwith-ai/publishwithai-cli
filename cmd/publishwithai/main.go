@@ -8,41 +8,37 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/spf13/cobra"
 )
 
 // version is injected at build time via -ldflags "-X main.version=...".
 var version = "dev"
 
-const usage = `publishwithai — AI-first CLI for https://publishwith.ai
+func newRootCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:           "publishwithai",
+		Short:         "AI-first CLI for publishwith.ai",
+		Long: `publishwithai — AI-first CLI for https://publishwith.ai
 
-Usage:
-  publishwithai <command> [flags]
+Publish and manage governed HTML/Markdown artifacts over the public REST API.
+Its one capability beyond MCP/REST: it reads a local folder directly instead of
+inlining every file into a JSON payload.
 
 Environment:
   PUBLISHWITHAI_API_KEY    API key (Bearer), required for all commands
-  PUBLISHWITHAI_BASE_URL   override base URL (default https://publishwith.ai)
-
-Flags:
-  --version    print version and exit
-  --help       print this help
-
-Commands are under construction — see README.md for the roadmap.
-`
+  PUBLISHWITHAI_BASE_URL   override base URL (default https://publishwith.ai)`,
+		Version:       version,
+		SilenceUsage:  true,
+		SilenceErrors: false,
+		// Subcommands (publish, share, status, list, search, docs, call) are
+		// registered here as they land.
+	}
+}
 
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Fprint(os.Stderr, usage)
-		os.Exit(2)
-	}
-	switch os.Args[1] {
-	case "--version", "-v", "version":
-		fmt.Printf("publishwithai %s\n", version)
-	case "--help", "-h", "help":
-		fmt.Print(usage)
-	default:
-		fmt.Fprintf(os.Stderr, "unknown command %q\n\n%s", os.Args[1], usage)
-		os.Exit(2)
+	if err := newRootCmd().Execute(); err != nil {
+		os.Exit(1)
 	}
 }

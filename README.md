@@ -57,4 +57,4 @@ parse results directly.
 
 ## License
 
-TODO — choose a license before the first public push.
+[Apache-2.0](LICENSE).
