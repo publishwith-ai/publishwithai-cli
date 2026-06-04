@@ -33,7 +33,7 @@ Environment:
 		SilenceUsage:  true,
 		SilenceErrors: false,
 	}
-	root.AddCommand(newPublishCmd(a))
+	registerCommands(root, a)
 	return root
 }
 
