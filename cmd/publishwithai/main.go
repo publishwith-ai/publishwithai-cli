@@ -16,10 +16,10 @@ import (
 // version is injected at build time via -ldflags "-X main.version=...".
 var version = "dev"
 
-func newRootCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:           "publishwithai",
-		Short:         "AI-first CLI for publishwith.ai",
+func newRootCmd(a *app) *cobra.Command {
+	root := &cobra.Command{
+		Use:   "publishwithai",
+		Short: "AI-first CLI for publishwith.ai",
 		Long: `publishwithai — AI-first CLI for https://publishwith.ai
 
 Publish and manage governed HTML/Markdown artifacts over the public REST API.
@@ -32,13 +32,13 @@ Environment:
 		Version:       version,
 		SilenceUsage:  true,
 		SilenceErrors: false,
-		// Subcommands (publish, share, status, list, search, docs, call) are
-		// registered here as they land.
 	}
+	root.AddCommand(newPublishCmd(a))
+	return root
 }
 
 func main() {
-	if err := newRootCmd().Execute(); err != nil {
+	if err := newRootCmd(defaultApp()).Execute(); err != nil {
 		os.Exit(1)
 	}
 }
