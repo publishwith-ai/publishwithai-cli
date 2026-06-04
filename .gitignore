@@ -1,0 +1,9 @@
+# Built binary
+/publishwithai
+
+# OS junk
+.DS_Store
+
+# Go test/coverage output
+*.out
+coverage.txt
