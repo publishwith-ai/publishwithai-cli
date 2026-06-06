@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/stefanostraus/publishwithai-cli/internal/clipub"
+	"github.com/publishwith-ai/publishwithai-cli/internal/clipub"
 )
 
 func newPublishCmd(a *app) *cobra.Command {

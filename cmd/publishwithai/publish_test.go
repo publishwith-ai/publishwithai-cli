@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stefanostraus/publishwithai-cli/internal/clipub"
+	"github.com/publishwith-ai/publishwithai-cli/internal/clipub"
 )
 
 // runCmd builds a root wired to the given server and runs it with args.

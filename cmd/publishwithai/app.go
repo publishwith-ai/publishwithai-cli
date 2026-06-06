@@ -5,7 +5,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/stefanostraus/publishwithai-cli/internal/clipub"
+	"github.com/publishwith-ai/publishwithai-cli/internal/clipub"
 )
 
 // app carries the cross-command dependencies. The client is resolved lazily so

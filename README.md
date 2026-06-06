@@ -19,7 +19,7 @@ on the roadmap and land incrementally.
 ## Install
 
 ```sh
-go install github.com/stefanostraus/publishwithai-cli/cmd/publishwithai@latest
+go install github.com/publishwith-ai/publishwithai-cli/cmd/publishwithai@latest
 ```
 
 Or build from source:

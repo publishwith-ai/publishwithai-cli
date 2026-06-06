@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/stefanostraus/publishwithai-cli/internal/clipub"
+	"github.com/publishwith-ai/publishwithai-cli/internal/clipub"
 )
 
 // resolveSlug maps a user-facing slug to its artifact_id via GET /artifacts.

@@ -1,4 +1,4 @@
-module github.com/stefanostraus/publishwithai-cli
+module github.com/publishwith-ai/publishwithai-cli
 
 go 1.26
 
